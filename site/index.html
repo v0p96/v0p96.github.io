@@ -47,7 +47,7 @@ h2.t{font-family:var(--disp);font-weight:700;font-size:clamp(38px,6vw,66px);line
 .sl.on .rv{opacity:1;transform:none}
 
 /* 1 ===== الواجهة ===== */
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px;align-items:center}
 .tag{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:30px;border:1px solid #ffffff30;background:#ffffff0d;backdrop-filter:blur(8px);font-size:14px;margin-bottom:18px}
 .fl{width:24px;height:16px;border-radius:3px;box-shadow:0 2px 8px #0008}
 .hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(46px,7.4vw,92px);line-height:1.22;color:var(--head)}
@@ -140,11 +140,27 @@ h2.t{font-family:var(--disp);font-weight:700;font-size:clamp(38px,6vw,66px);line
 .tl i{flex:1;height:2px;background:linear-gradient(90deg,var(--ac),#ffffff22);border-radius:2px;position:relative;min-width:30px}
 .tl .tp:before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 14px var(--ac);margin:0 auto 8px}
 .stats b{white-space:nowrap}
+@media(max-width:820px){.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;max-width:340px;margin-inline:auto;text-align:start}.stats div{padding-inline-start:12px}.stats span{display:block}}
+@media(min-width:821px){.stats{gap:20px}}
+.nr{display:flex;align-items:center;gap:10px}
+.lg{font-family:Cinzel,serif;font-weight:700;font-size:14px;letter-spacing:1px;color:var(--ac3);background:#ffffff12;border:1px solid #ffffff3d;border-radius:14px;padding:9px 15px;cursor:pointer;backdrop-filter:blur(8px);transition:.25s}
+.lg:hover{border-color:var(--ac);color:#fff;transform:translateY(-2px)}
+body.en{--disp:'Cinzel',serif;--kufi:'Readex Pro',sans-serif;line-height:1.65}
+body.en .hero h1{font-size:clamp(34px,5.4vw,70px);line-height:1.18;letter-spacing:.5px}
+body.en h2.t{font-size:clamp(30px,4.6vw,54px);letter-spacing:.5px}
+body.en .logo{font-family:'Aref Ruqaa',serif}
+body.en .btn{font-size:15.5px;letter-spacing:.2px}body.en .btn.s{font-size:13.5px}
+body.en .qt{font-size:clamp(20px,2.8vw,28px);letter-spacing:.5px}
+body.en .sv h3,body.en .pr .n,body.en .stp b{font-weight:600}
+body.en .dots{left:auto;right:16px}
+@media(max-width:700px){body.en .dots{right:8px}.lg{padding:8px 12px}}
+body.en .stats{gap:16px}body.en .stats b{font-size:27px}body.en .stats span{font-size:12.5px;line-height:1.4;display:block}
+.phw{min-width:0}
 </style></head><body>
 
 <div class="fx"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
 
-<nav><a class="logo" href="#s1">v0p96</a><a class="btn s" data-pkg="عرض سعر" href="#">اطلب عرض سعر</a></nav>
+<nav><a class="logo" href="#s1">v0p96</a><span class="nr"><button class="lg" id="lg" type="button" aria-label="Language">EN</button><a class="btn s" data-pkg="عرض سعر" href="#">اطلب عرض سعر</a></span></nav>
 <div class="dots"><a href="#s1" class="on"></a><a href="#s2"></a><a href="#s3"></a><a href="#s4"></a><a href="#s5"></a></div>
 
 <!-- 1 -->
@@ -154,10 +170,10 @@ h2.t{font-family:var(--disp);font-weight:700;font-size:clamp(38px,6vw,66px);line
   <h1 class="rv" style="--i:1">نحوّل فكرة مشروعك<br>إلى <b>محتوى يُشاهد</b></h1>
   <p class="rv" style="--i:2">فيديوهات ومنشورات إعلانية وتصاميم مواقع، نصنعها بلمسة إماراتية، بسرعة وبجودة تليق بمشروعك.</p>
   <div class="hb rv" style="--i:3"><a class="btn" data-pkg="عرض سعر" href="#">اطلب عرض سعر</a><a class="btn o" href="#s4">شوف الأسعار</a></div>
-  <div class="stats rv" style="--i:4"><div><b data-n="3000">+3,000</b><span>متابع تيك توك وإنستغرام</span></div><div><b data-n="12">12K</b><span>مشاهدة لفيديو واحد</span></div><div><b>2024–2026</b><span>سنتين خبرة في المحتوى</span></div></div>
+  <div class="stats rv" style="--i:4"><div><b data-n="3000">+3,000</b><span>متابع تيك توك وإنستغرام</span></div><div><b data-n="12">340K</b><span>مشاهدة لفيديو واحد</span></div><div><b>3</b><span>فيديوهات فوق 200K مشاهدة</span></div><div><b>2024–2026</b><span>سنتين خبرة في المحتوى</span></div></div>
  </div>
  <div class="phw rv" style="--i:2"><div class="ph" id="tilt"><video src="../works/hero.mp4" poster="../works/hero.jpg" autoplay muted loop playsinline preload="auto"></video></div>
-  <div class="chip c1">✦ <b>12K</b> مشاهدة</div><div class="chip c2">صُنع في الإمارات<svg viewBox="0 0 30 20" style="width:22px;height:15px;border-radius:3px;vertical-align:-2px;margin-inline-start:6px"><rect width="30" height="20" fill="#fff"/><rect x="7.5" width="22.5" height="6.67" fill="#00732F"/><rect x="7.5" y="13.33" width="22.5" height="6.67" fill="#000"/><rect width="7.5" height="20" fill="#FF0000"/></svg></div></div>
+  <div class="chip c1">✦ <b>340K</b> مشاهدة</div><div class="chip c2">صُنع في الإمارات<svg viewBox="0 0 30 20" style="width:22px;height:15px;border-radius:3px;vertical-align:-2px;margin-inline-start:6px"><rect width="30" height="20" fill="#fff"/><rect x="7.5" width="22.5" height="6.67" fill="#00732F"/><rect x="7.5" y="13.33" width="22.5" height="6.67" fill="#000"/><rect width="7.5" height="20" fill="#FF0000"/></svg></div></div>
 </div></section>
 
 <!-- 2 -->
@@ -236,5 +252,24 @@ w.addEventListener('pointerleave',()=>t.style.transform='');
 // نقاط الباقات
 const trk=document.getElementById('trk'),pd=[...document.querySelectorAll('#pd i')];
 trk.addEventListener('scroll',()=>{const c=[...trk.children];let best=0,bd=1e9;const mid=trk.getBoundingClientRect().left+trk.clientWidth/2;c.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=i}});pd.forEach((p,i)=>p.classList.toggle('on',i===best))},{passive:true});
+
+// ===== اللغة / Language =====
+const EN={"اطلب عرض سعر": "Get a quote", "استوديو محتوى إماراتي بالذكاء الاصطناعي": "Emirati AI content studio", "نحوّل فكرة مشروعك": "We turn your idea", "إلى": "into", "محتوى يُشاهد": "content worth watching", "فيديوهات ومنشورات إعلانية وتصاميم مواقع، نصنعها بلمسة إماراتية، بسرعة وبجودة تليق بمشروعك.": "Ad videos, social posts and website designs, crafted with an Emirati touch, delivered fast and at the quality your business deserves.", "شوف الأسعار": "See pricing", "متابع تيك توك وإنستغرام": "TikTok & Instagram followers", "مشاهدة لفيديو واحد": "views on a single video", "فيديوهات فوق 200K مشاهدة": "videos above 200K views", "سنتين خبرة في المحتوى": "years of content experience", "مشاهدة": "views", "صُنع في الإمارات": "Made in the UAE", "خدماتنا": "Our services", "ثلاث خدمات تغطي كل اللي يحتاجه مشروعك ليظهر ويُشاهد": "Three services covering everything your project needs to be seen", "فيديوهات إعلانية": "Ad videos", "فيديو عمودي قصير يعرّف بمشروعك ويشد الانتباه من أول ثانيتين.": "A short vertical video that introduces your business and grabs attention in the first two seconds.", "إنستغرام": "Instagram", "تيك توك": "TikTok", "يوتيوب": "YouTube", "فيسبوك": "Facebook", "منشورات إعلانية": "Ad posts", "تصاميم منشورات وستوريات بهوية مشروعك: ألوان وخطوط موحدة تخلي حسابك يبان محترف.": "Post and story designs in your brand identity: consistent colors and fonts that make your account look professional.", "منشورات": "Posts", "ستوريات": "Stories", "هوية موحدة": "Unified identity", "تصميم مواقع": "Website design", "صفحة أو موقع أنيق يعرض خدماتك وأسعارك، ويسهّل على العميل يتواصل معك.": "An elegant page or website that showcases your services and prices and makes it easy for clients to reach you.", "متجاوب مع التلفون": "Mobile-friendly", "نشر مجاني": "Free hosting", "أعمالنا": "Our work", "نماذج حقيقية من شغلنا، تشتغل قدامك": "Real samples of our work, playing right in front of you", "بداية الرحلة": "The journey begins", "نمو وتجارب": "Growth & experiments", "أعمال وعملاء": "Work & clients", "حمدان ويدّوه": "Hamdan & Yaddoh", "قصص عائلية إماراتية": "Emirati family stories", "إعلان منتج": "Product ad", "نموذج تجريبي": "Sample project", "فيديو لموقع مشروع": "Video for a business website", "فيديو ترحيب": "Welcome video", "هوية بصرية متحركة": "Animated visual identity", "الباقات والأسعار": "Packages & pricing", "أسعار واضحة بالدرهم الإماراتي، بدون مفاجآت": "Clear prices in UAE dirhams, no surprises", "لحسابات تبي شكل موحد ومرتب": "For accounts that want a consistent, polished look", "درهم": "AED", "6 تصاميم منشورات": "6 post designs", "بهوية مشروعك": "In your brand identity", "نصوص وعبارات جاهزة": "Ready-made captions", "تعديل واحد مجاني": "1 free revision", "اطلب الباقة": "Order this package", "فيديو إعلاني": "Ad video", "فيديو واحد يعرّف بمشروعك": "One video that introduces your business", "فيديو عمودي 20–30 ثانية": "20–30 second vertical video", "سكربت وتعليق صوتي": "Script & voice-over", "مؤثرات صوتية": "Sound effects", "تعديلان مجانيان": "2 free revisions", "تصميم موقع": "Website design", "صفحة احترافية لمشروعك": "A professional page for your business", "صفحة واحدة متجاوبة": "One responsive page", "خدماتك وأسعارك وصورك": "Your services, prices and photos", "زر تواصل بالإيميل": "Email contact button", "نشر مجاني على الإنترنت": "Free online hosting", "الأكثر طلباً": "Most popular", "الباقة المتكاملة": "Complete package", "كل شي في باقة وحدة وبأوفر سعر": "Everything in one package at the best price", "6 منشورات إعلانية": "6 ad posts", "صفحة موقع للمشروع": "A website page for your business", "تعديلان على كل جزء": "2 revisions on each part", "اسحب لتشوف باقي الباقات ←": "Swipe to see more packages →", "الأسعار تقريبية، والنهائية تتحدد بعد معرفة تفاصيل مشروعك.": "Prices are approximate; the final quote is set once we know your project details.", "كيف نشتغل؟": "How we work", "ترسل فكرتك": "Send your idea", "تكتب لنا عن مشروعك": "Tell us about your project", "نجهز السكربت": "We prepare the script", "نكتب الفكرة ونتفق عليها": "We write the concept and agree on it", "نصنع ونعرض": "We create & present", "نسخة أولى وتعديلاتك": "A first draft and your edits", "نسلمك الشغل": "We deliver", "جاهز للنشر بأعلى جودة": "Ready to publish in top quality", "جاهز نبدأ مشروعك؟": "Ready to start your project?", "اكتب لنا فكرتك وبنرد عليك بعرض سعر واضح": "Send us your idea and we'll reply with a clear quote", "كل فكرة تستاهل حكاية تُشاهد": "Every idea deserves a story worth watching"};
+const PKG_EN={"عرض سعر": "Price quote", "باقة منشورات إعلانية (1,600 درهم)": "Ad posts package (1,600 AED)", "باقة فيديو إعلاني (2,000 درهم)": "Ad video package (2,000 AED)", "باقة تصميم موقع (2,500 درهم)": "Website design package (2,500 AED)", "الباقة المتكاملة (2,950 درهم)": "Complete package (2,950 AED)"};
+const ARIA_EN={"يوتيوب": "YouTube", "إنستغرام": "Instagram", "تيك توك": "TikTok", "فيسبوك": "Facebook"};
+const META={ar:{t:'v0p96 | استوديو محتوى إماراتي بالذكاء الاصطناعي',d:'فيديوهات ومنشورات إعلانية وتصاميم مواقع بلمسة إماراتية وبالذكاء الاصطناعي.'},en:{t:'v0p96 | Emirati AI Content Studio',d:'Ad videos, social posts and website designs with an Emirati touch, powered by AI.'}};
+function buildMail(lang){document.querySelectorAll('[data-pkg]').forEach(a=>{const ar=a.dataset.pkg;if(lang==='en'){a.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Request: '+(PKG_EN[ar]||ar))+'&body='+encodeURIComponent('Project name:\nProject type:\nThe idea I have in mind:\nRequired date:\n')}else{a.href='mailto:'+MAIL+'?subject='+encodeURIComponent('طلب: '+ar)+'&body='+encodeURIComponent('اسم المشروع:\nنوع المشروع:\nالفكرة اللي أبيها:\nالموعد المطلوب:\n')}})}
+function setLang(lang){
+ const en=lang==='en';
+ document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';document.body.classList.toggle('en',en);
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>(n.parentElement&&/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName))||!n.nodeValue.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ let n;while(n=w.nextNode()){if(n.__ar===undefined)n.__ar=n.nodeValue;const k=n.__ar.trim();if(en&&EN[k]!==undefined)n.nodeValue=n.__ar.replace(k,EN[k]);else n.nodeValue=n.__ar}
+ document.querySelectorAll('.so a').forEach(a=>{if(a.__al===undefined)a.__al=a.getAttribute('aria-label');const v=en?ARIA_EN[a.__al]:a.__al;a.setAttribute('aria-label',v);a.title=v});
+ document.getElementById('lg').textContent=en?'عربي':'EN';
+ document.title=META[lang].t;document.querySelector('meta[name=description]').content=META[lang].d;
+ buildMail(lang);try{localStorage.setItem('v0p96-lang',lang)}catch(e){}
+}
+document.getElementById('lg').addEventListener('click',()=>setLang(document.documentElement.lang==='en'?'ar':'en'));
+(function(){let l=null;try{l=localStorage.getItem('v0p96-lang')}catch(e){}if(!l){const q=new URLSearchParams(location.search).get('lang');l=q==='en'||q==='ar'?q:((navigator.language||'ar').toLowerCase().startsWith('ar')?'ar':'en')}if(l==='en')setLang('en')})();
 </script>
 </body></html>
